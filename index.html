@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frostveil</title>
+<meta name="description" content="Frostveil（0xFrostveil）的个人网站——一名自学计算机的学生。作品、近况，以及一些还没想明白的问题。">
+<meta name="theme-color" content="#F2EEE5">
+<meta property="og:title" content="Frostveil">
+<meta property="og:description" content="一名自学计算机的学生。作品、近况，以及一些还没想明白的问题。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8452C'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Noto Serif SC,SimSun,serif' font-weight='900' fill='%23fff' text-anchor='middle'%3E%E9%9C%9C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('fv-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<style>
+:root{
+  --paper:#F2EEE5; --paper-2:#FAF8F2; --ink:#17150F; --ink-2:#3B372E; --muted:#7C7568;
+  --line:rgba(23,21,15,.14); --line-2:rgba(23,21,15,.08);
+  --accent:#C8452C; --accent-2:#A8341E; --on-accent:#FFF9F4;
+  --serif:'Noto Serif SC','Songti SC','STSong',serif;
+  --sans:'Noto Sans SC',system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --latin:'Instrument Serif','Noto Serif SC',Georgia,serif;
+  --pad:clamp(1.25rem,4vw,3.5rem); --maxw:1200px; --nav-h:72px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113; --paper-2:#16191C; --ink:#ECE7DC; --ink-2:#C9C3B6; --muted:#8E897B;
+  --line:rgba(236,231,220,.15); --line-2:rgba(236,231,220,.08);
+  --accent:#E8674D; --accent-2:#F08068; --on-accent:#1A0D09;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.8;letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;transition:background-color .4s ease,color .4s ease;
+  background-image:radial-gradient(60rem 42rem at 82% -8%,rgba(200,69,44,.075),transparent 70%),radial-gradient(46rem 36rem at -10% 30%,rgba(23,21,15,.045),transparent 70%);
+}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(60rem 42rem at 82% -8%,rgba(120,170,255,.085),transparent 70%),radial-gradient(46rem 36rem at -10% 30%,rgba(232,103,77,.05),transparent 70%);
+}
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] body::after{mix-blend-mode:soft-light;opacity:.07}
+::selection{background:var(--accent);color:var(--on-accent)}
+a{color:inherit;text-decoration:none}
+img,canvas,svg{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
+.wrap{width:min(100% - 2*var(--pad),var(--maxw));margin-inline:auto}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:500}
+.accent{color:var(--accent)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);display:flex;align-items:center;
+  background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid transparent;transition:border-color .3s ease,background-color .4s ease}
+.nav.scrolled{border-bottom-color:var(--line-2)}
+.nav-in{display:flex;align-items:center;gap:2rem}
+.brand{display:flex;align-items:center;gap:.8rem}
+.seal{width:34px;height:34px;border-radius:7px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:1.08rem;line-height:1;box-shadow:0 6px 16px -8px rgba(200,69,44,.7)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt strong{font-family:var(--serif);font-weight:900;font-size:1rem;letter-spacing:.06em}
+.brand-txt em{font-family:var(--latin);font-style:italic;font-size:.9rem;color:var(--muted)}
+.menu{display:flex;gap:.35rem;margin-left:auto}
+.menu a{position:relative;padding:.45rem .85rem;font-size:.9rem;color:var(--ink-2);border-radius:999px;transition:color .2s,background-color .2s}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current="true"]{color:var(--ink);font-weight:500}
+.menu a[aria-current="true"]::after{content:"";position:absolute;left:50%;bottom:.05rem;width:4px;height:4px;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+.nav-act{display:flex;align-items:center;gap:.9rem}
+.nav-gh{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding-bottom:2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-gh:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.theme-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s}
+.theme-btn:hover{border-color:var(--ink);transform:rotate(-12deg)}
+.theme-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .theme-btn .i-sun{display:block}
+:root[data-theme="dark"] .theme-btn .i-moon{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:calc(var(--nav-h) + clamp(2.2rem,7vh,5.5rem));padding-bottom:clamp(2.5rem,6vh,4.5rem);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.eyebrow{display:flex;align-items:center;gap:.75rem;color:var(--muted);margin:0 0 1.6rem}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(200,69,44,.55);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,69,44,.5)}70%,100%{box-shadow:0 0 0 11px rgba(200,69,44,0)}}
+.eyebrow .bar{width:2.2rem;height:1px;background:var(--line)}
+.hero h1{margin:0;font-family:var(--latin);font-weight:400;font-size:clamp(4.4rem,11.6vw,10rem);line-height:.92;letter-spacing:-.025em;color:var(--ink)}
+.hero .latin-line{display:flex;align-items:center;gap:1.1rem;margin-top:1.1rem}
+.hero .latin{font-family:var(--mono);font-weight:600;font-size:clamp(.82rem,1.25vw,1rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);padding:0}
+.hero .latin-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);max-width:16rem}
+.hero-lead{max-width:31em;margin:2rem 0 0;color:var(--ink-2);font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.95}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin-top:2.6rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.82rem 1.55rem;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.92rem;font-weight:500;letter-spacing:.04em;transition:background-color .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-2px)}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateY(3px)}
+.ghost{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding-bottom:3px;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
+.ghost span{transition:transform .25s var(--ease)}
+.ghost:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.ghost:hover span{transform:translate(2px,-2px)}
+.hero-art{position:relative;justify-self:end;width:min(100%,540px)}
+.hero-art canvas{width:100%;aspect-ratio:1;cursor:pointer;touch-action:manipulation}
+.figcap{display:flex;justify-content:space-between;align-items:center;margin-top:.3rem;color:var(--muted)}
+.figcap button{all:unset;cursor:pointer;color:var(--muted);transition:color .2s}
+.figcap button:hover{color:var(--accent)}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:clamp(2rem,6vh,4rem);padding-top:1.2rem;border-top:1px solid var(--line-2);color:var(--muted)}
+.scroll-cue{display:inline-flex;align-items:center;gap:.55rem}
+.scroll-cue i{display:inline-block;width:1px;height:1.1rem;background:var(--muted);animation:drop 2s var(--ease) infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.intro{opacity:0;animation:rise 1s var(--ease) forwards;animation-delay:calc(var(--i,0)*90ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- marquee ---------- */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:1.05rem 0;background:color-mix(in srgb,var(--paper-2) 55%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:slide 42s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker ul{display:flex;align-items:center;gap:2.4rem;margin:0;padding:0 1.2rem;list-style:none;white-space:nowrap}
+.ticker li{display:inline-flex;align-items:center;gap:2.4rem;font-family:var(--serif);font-weight:600;font-size:1.02rem;letter-spacing:.08em;color:var(--ink-2)}
+.ticker li::after{content:"✦";font-size:.62rem;color:var(--accent);font-weight:400}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section.block{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.sec-head .num{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;color:var(--accent);font-weight:600}
+.sec-head .zh{font-family:var(--serif);font-weight:900;font-size:1.3rem;letter-spacing:.08em}
+.sec-head .en{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.sec-head .rule{flex:1;height:1px;background:var(--line);align-self:center}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem 2rem}
+.quote{grid-column:1/span 5;margin:0}
+.quote p{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(2.3rem,4.3vw,3.8rem);line-height:1.28;letter-spacing:-.01em}
+.quote p .mark{color:var(--accent)}
+.quote cite{display:block;margin-top:1.4rem;font-style:normal;color:var(--muted)}
+.about-body{grid-column:7/span 6;align-self:end}
+.about-body p{margin:0;color:var(--ink-2);font-size:1.03rem;line-height:2.05}
+.about-body p+p{margin-top:1.3em}
+.about-body strong{color:var(--ink);font-weight:600}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line)}
+.fact{padding:1.5rem 1.6rem 0 .1rem}
+.fact+.fact{padding-left:1.6rem;border-left:1px solid var(--line-2)}
+.fact dt{color:var(--muted);margin-bottom:.55rem}
+.fact dd{margin:0;font-family:var(--serif);font-weight:600;font-size:1.08rem;line-height:1.6;letter-spacing:.02em}
+
+/* work */
+.works{border-bottom:1px solid var(--line)}
+.work{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto 2.9rem;align-items:center;gap:1rem 2rem;padding:clamp(1.5rem,2.6vw,2.15rem) .2rem;border-top:1px solid var(--line);position:relative;transition:padding-left .35s var(--ease)}
+.work:hover{padding-left:1rem}
+.work-num{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.1em;transition:color .25s}
+.work-title{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.45rem,2.4vw,2.05rem);line-height:1.3;letter-spacing:.01em;transition:color .25s}
+.work-desc{display:block;margin-top:.35rem;color:var(--ink-2);font-size:.95rem;line-height:1.7;max-width:40em}
+.work-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;color:var(--muted);white-space:nowrap}
+.work-meta .pill{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .72rem;border:1px solid var(--line);border-radius:999px;transition:border-color .25s,color .25s}
+.work-arrow{width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.05rem;color:var(--ink-2);transition:background-color .3s var(--ease),color .3s,border-color .3s,transform .35s var(--ease)}
+.work:hover .work-num{color:var(--accent)}
+.work:hover .work-title{color:var(--accent)}
+.work:hover .work-meta .pill{border-color:var(--accent);color:var(--accent)}
+.work:hover .work-arrow{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:rotate(45deg)}
+
+/* now */
+.now-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem}
+.now-intro{grid-column:1/span 4}
+.now-intro h3{margin:0 0 1rem;font-family:var(--serif);font-weight:900;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.35}
+.now-intro p{margin:0 0 1.4rem;color:var(--ink-2);font-size:.98rem;line-height:1.95}
+.now-list{grid-column:6/span 7;margin:0;border-bottom:1px solid var(--line)}
+.now-item{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:1.4rem;padding:1.55rem 0;border-top:1px solid var(--line)}
+.now-item dt{color:var(--accent);padding-top:.35rem}
+.now-item dd{margin:0}
+.now-item .main{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5}
+.now-item .sub{display:block;margin-top:.3rem;color:var(--ink-2);font-size:.93rem;line-height:1.8}
+
+/* footer */
+.foot{margin-top:clamp(2rem,5vw,4rem);background:var(--ink);color:var(--paper);padding:clamp(4.5rem,9vw,7.5rem) 0 0;position:relative;overflow:hidden}
+:root[data-theme="dark"] .foot{background:#08090B;border-top:1px solid var(--line-2)}
+.foot .sec-head .en,.foot .overline{color:color-mix(in srgb,var(--paper) 55%,transparent)}
+.foot .sec-head .rule{background:color-mix(in srgb,var(--paper) 18%,transparent)}
+.foot h2{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:1.12;letter-spacing:-.01em}
+.sayhi{display:inline-flex;align-items:center;gap:.25em;margin-top:1.6rem;font-family:var(--latin);font-style:italic;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.05;color:var(--accent);transition:color .25s}
+.sayhi span{display:inline-block;font-style:normal;font-family:var(--sans);font-size:.6em;transition:transform .3s var(--ease)}
+.sayhi:hover{color:var(--accent-2)}
+.sayhi:hover span{transform:translate(5px,-5px)}
+.foot-links{display:flex;flex-wrap:wrap;gap:.8rem 2rem;margin-top:3rem}
+.foot-links a{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--paper) 72%,transparent);padding-bottom:3px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.foot-links a:hover{color:var(--paper);border-bottom-color:var(--accent)}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;margin-top:clamp(3rem,7vw,5.5rem);padding:1.4rem 0 1.8rem;border-top:1px solid color-mix(in srgb,var(--paper) 14%,transparent);color:color-mix(in srgb,var(--paper) 55%,transparent)}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{justify-self:center;order:-1;width:min(64vw,330px);margin-bottom:.5rem}
+  .figcap{display:none}
+  .quote{grid-column:1/-1}
+  .about-body{grid-column:1/-1;margin-top:1rem}
+  .facts{grid-template-columns:repeat(2,1fr);row-gap:1.6rem}
+  .fact:nth-child(3){padding-left:.1rem;border-left:0}
+  .now-intro{grid-column:1/-1}
+  .now-list{grid-column:1/-1}
+}
+@media (max-width:760px){
+  :root{--nav-h:62px}
+  .menu{display:none}
+  .nav-act{margin-left:auto}
+  .brand-txt em{display:none}
+  .work{grid-template-columns:2.2rem minmax(0,1fr) 2.5rem;row-gap:.6rem}
+  .work-meta{grid-column:2;flex-direction:row;align-items:center;gap:.7rem}
+  .work-arrow{grid-column:3;grid-row:1;width:2.5rem;height:2.5rem}
+  .now-item{grid-template-columns:4.2rem minmax(0,1fr);gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .intro{opacity:1}
+  .ticker-track{animation:none}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Frostveil · 回到顶部">
+      <span class="seal" aria-hidden="true">霜</span>
+      <span class="brand-txt"><strong>Frostveil</strong><em>@0xFrostveil</em></span>
+    </a>
+    <nav class="menu" aria-label="主导航">
+      <a href="#about" data-nav="about">关于</a>
+      <a href="#work" data-nav="work">作品</a>
+      <a href="#now" data-nav="now">近况</a>
+      <a href="#contact" data-nav="contact">联系</a>
+    </nav>
+    <div class="nav-act">
+      <a class="nav-gh" href="https://github.com/0xFrostveil" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="首页">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow mono intro" style="--i:0"><i class="dot" aria-hidden="true"></i>计算机科学 · 自学中<span class="bar" aria-hidden="true"></span>EST. 2026</p>
+        <h1 class="intro" style="--i:1">Frostveil</h1>
+        <div class="latin-line intro" style="--i:2">
+          <span class="latin">0xFrostveil</span>
+          <span class="latin-rule" aria-hidden="true"></span>
+        </div>
+        <p class="hero-lead intro" style="--i:3">一名正在自学计算机的学生。喜欢把复杂的东西拆开、弄懂，再用自己的话讲清楚。这里收着我的作品、学习进度，和一些还没想明白的问题。</p>
+        <div class="cta intro" style="--i:4">
+          <a class="btn" href="#work">看看作品
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="ghost" href="https://github.com/0xFrostveil" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="hero-art intro" style="--i:2">
+        <canvas id="frost" tabindex="0" role="img" aria-label="一朵缓慢旋转的六出霜花线描，点击或按回车可重新绘制"></canvas>
+        <div class="figcap mono">
+          <span>Fig. 01 — 六出霜花</span>
+          <button type="button" id="regrow" aria-label="重新绘制霜花">点击重绘 ↻</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot mono intro" style="--i:5">
+      <span>Portfolio — Vol. 01 / 2026</span>
+      <span class="scroll-cue">向下滚动<i aria-hidden="true"></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <ul>
+      <li>数学分析</li><li>线性代数</li><li>C 语言</li><li>数据结构</li><li>计算机系统</li><li>算法</li><li>概率论</li><li>英语</li>
+    </ul>
+    <ul>
+      <li>数学分析</li><li>线性代数</li><li>C 语言</li><li>数据结构</li><li>计算机系统</li><li>算法</li><li>概率论</li><li>英语</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="num">01</span><span class="zh">关于</span><span class="en">About</span><span class="rule"></span>
+    </div>
+
+    <div class="about-grid">
+      <blockquote class="quote" data-reveal>
+        <p>把地基打<span class="mark">深</span>，<br>楼才盖得<span class="mark">高</span>。</p>
+        <cite class="mono">—— 写在自学第一年</cite>
+      </blockquote>
+
+      <div class="about-body">
+        <p data-reveal style="--d:80ms">我是 <strong>Frostveil</strong>（0xFrostveil），一名计算机专业的学生，同时按着一份自定的四年路线系统自学计算机科学：从 C 语言、数学分析、线性代数这些基础课起步，一步步走向计算机系统、算法和更远的地方。</p>
+        <p data-reveal style="--d:160ms">除了代码，我也在意数学和英语——它们决定了我能走多远。平时想到什么就动手写点什么，做完就放到网上；这个网站也是其中之一。</p>
+      </div>
+
+      <dl class="facts">
+        <div class="fact" data-reveal><dt class="mono">身份</dt><dd>计算机专业学生<br>CS 自学者</dd></div>
+        <div class="fact" data-reveal style="--d:80ms"><dt class="mono">在做</dt><dd>小工具、课程笔记<br>与刷题代码</dd></div>
+        <div class="fact" data-reveal style="--d:160ms"><dt class="mono">常用</dt><dd>C · Python<br>HTML / CSS / JS</dd></div>
+        <div class="fact" data-reveal style="--d:240ms"><dt class="mono">兴趣</dt><dd>数学 · 英语<br>独立游戏</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="num">02</span><span class="zh">作品</span><span class="en">Selected Work</span><span class="rule"></span>
+    </div>
+
+    <div class="works">
+      <a class="work" href="https://0xFrostveil.github.io/english-dictation-web/" target="_blank" rel="noopener" data-reveal>
+        <span class="work-num">01</span>
+        <span>
+          <span class="work-title">大英默写器</span>
+          <span class="work-desc">在线英语单词默写工具。按词库分单元练习，打开浏览器就能用，方便每天背单词。</span>
+        </span>
+        <span class="work-meta"><span class="pill">Web · 工具</span><span>2026</span></span>
+        <span class="work-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="work" href="https://0xfrostveil.github.io/rugby-drill/" target="_blank" rel="noopener" data-reveal style="--d:70ms">
+        <span class="work-num">02</span>
+        <span>
+          <span class="work-title">橄榄球传接球清单</span>
+          <span class="work-desc">给橄榄球训练准备的传接球清单页，手机上打开就能逐项打勾。</span>
+        </span>
+        <span class="work-meta"><span class="pill">网页 · 训练</span><span>2026</span></span>
+        <span class="work-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="work" href="https://github.com/0xFrostveil/c-course" target="_blank" rel="noopener" data-reveal style="--d:140ms">
+        <span class="work-num">03</span>
+        <span>
+          <span class="work-title">c-course</span>
+          <span class="work-desc">C 语言课程的作业代码与刷题记录，从 hello world 到指针和数组。</span>
+        </span>
+        <span class="work-meta"><span class="pill">C · 课程</span><span>2026</span></span>
+        <span class="work-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="work" href="https://github.com/0xFrostveil" target="_blank" rel="noopener" data-reveal style="--d:210ms">
+        <span class="work-num">04</span>
+        <span>
+          <span class="work-title">GitHub · 0xFrostveil</span>
+          <span class="work-desc">更多仓库、实验，和一些还没做完的半成品。</span>
+        </span>
+        <span class="work-meta"><span class="pill">代码</span><span>∞</span></span>
+        <span class="work-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOW ================= -->
+<section class="block" id="now">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="num">03</span><span class="zh">近况</span><span class="en">Now</span><span class="rule"></span>
+    </div>
+
+    <div class="now-grid">
+      <div class="now-intro">
+        <h3 data-reveal>此刻在做的事。</h3>
+        <p data-reveal style="--d:80ms">这一页会随着学期慢慢更新，记录的是一段时间里的重心，而不是简历。</p>
+        <p class="mono" data-reveal style="--d:160ms">Last updated — 2026.12</p>
+      </div>
+
+      <dl class="now-list">
+        <div class="now-item" data-reveal>
+          <dt class="mono">在学</dt>
+          <dd><span class="main">数学分析 · 线性代数 · 计算机系统</span><span class="sub">按四年自学路线推进中，眼下在过第七站，不赶进度。</span></dd>
+        </div>
+        <div class="now-item" data-reveal style="--d:80ms">
+          <dt class="mono">在做</dt>
+          <dd><span class="main">大英默写器与课程小工具</span><span class="sub">想到什么就动手写点什么，写完就放到 GitHub Pages 上。</span></dd>
+        </div>
+        <div class="now-item" data-reveal style="--d:160ms">
+          <dt class="mono">在玩</dt>
+          <dd><span class="main">《死亡之门》·《绝区零》·《星露谷物语》</span><span class="sub">打游戏和写代码一样，卡住了就换个思路。</span></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="num">04</span><span class="zh" style="color:var(--paper)">联系</span><span class="en">Contact</span><span class="rule"></span>
+    </div>
+    <h2 data-reveal>很高兴你来过。</h2>
+    <a class="sayhi" href="https://github.com/0xFrostveil" target="_blank" rel="noopener" data-reveal style="--d:90ms">Say hi on GitHub <span aria-hidden="true">↗</span></a>
+    <div class="foot-links" data-reveal style="--d:150ms">
+      <a href="https://github.com/0xFrostveil" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://0xFrostveil.github.io/english-dictation-web/" target="_blank" rel="noopener">大英默写器</a>
+      <a href="https://0xfrostveil.github.io/rugby-drill/" target="_blank" rel="noopener">橄榄球清单</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+    <div class="foot-bar mono">
+      <span>© 2026 Frostveil · 0xFrostveil</span>
+      <span>手写 HTML / CSS / JS — 没有框架</span>
+      <span>Vol. 01</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+
+  /* ---------- theme ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  function syncThemeColor(){
+    var m = document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute('content', root.dataset.theme === 'dark' ? '#0F1113' : '#F2EEE5');
+  }
+  syncThemeColor();
+  if(themeBtn){
+    themeBtn.addEventListener('click', function(){
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try{ localStorage.setItem('fv-theme', next); }catch(e){}
+      syncThemeColor();
+      if(window.__frostRecolor) window.__frostRecolor();
+    });
+  }
+
+  /* ---------- nav state + scrollspy ---------- */
+  var nav = document.getElementById('nav');
+  function onScroll(){ if(nav) nav.classList.toggle('scrolled', window.scrollY > 12); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.menu a[data-nav]'));
+  if('IntersectionObserver' in window && links.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          links.forEach(function(a){ a.setAttribute('aria-current', a.dataset.nav === id ? 'true' : 'false'); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    ['about','work','now','contact'].forEach(function(id){
+      var el = document.getElementById(id); if(el) spy.observe(el);
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if('IntersectionObserver' in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    revealEls.forEach(function(el){ ro.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- frost crystal canvas ---------- */
+  var canvas = document.getElementById('frost');
+  if(!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var off = document.createElement('canvas');
+  var octx = off.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var css = 0, dpr = 1, colors = {ink:[23,21,15], accent:[200,69,44]};
+  var seed = 7101;
+  var segs = [], nodes = [];
+  var K = 0.41;                 // crystal radius as fraction of canvas size
+  var progress = 1, lastT = 0, rot = 0.35, parallax = 0, targetParallax = 0;
+  var drawnProgress = -1;
+
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function rgba(c, a){ return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function parseColor(str){
+    str = (str || '').trim();
+    var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(str);
+    if(m){
+      var h = m[1];
+      if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+    }
+    m = /rgba?\(([^)]+)\)/.exec(str);
+    if(m){ var p = m[1].split(',').map(function(x){ return parseFloat(x); }); return [p[0], p[1], p[2]]; }
+    return [23,21,15];
+  }
+  function readColors(){
+    var cs = getComputedStyle(root);
+    colors.ink = parseColor(cs.getPropertyValue('--ink'));
+    colors.accent = parseColor(cs.getPropertyValue('--accent'));
+  }
+
+  /* build one arm of a six-fold dendritic crystal in unit coordinates (arm along +x) */
+  function build(s){
+    var rnd = mulberry32(s >>> 0);
+    var J = function(a){ return (rnd() * 2 - 1) * a; };
+    var out = [];
+    var nodes = [];
+    function add(ax, ay, bx, by, d){
+      out.push({ax:ax, ay:ay, bx:bx, by:by, d:d, rmax:Math.max(Math.hypot(ax,ay), Math.hypot(bx,by))});
+    }
+    function grow(x, y, a, L, d, n){
+      var px = x, py = y, ang = a;
+      for(var i = 0; i < n; i++){
+        ang += J(0.045);
+        var nx = px + Math.cos(ang) * L / n;
+        var ny = py + Math.sin(ang) * L / n;
+        add(px, py, nx, ny, d);
+        if(d < 3){
+          var remain = 1 - (i + 0.55) / n;
+          if(remain > 0.18){
+            var cl = L * remain * (0.56 + 0.12 * rnd());
+            var cn = cl < 0.07 ? 1 : 2;
+            grow(nx, ny, ang - Math.PI / 3 + J(0.1), cl, d + 1, cn);
+            grow(nx, ny, ang + Math.PI / 3 + J(0.1), cl, d + 1, cn);
+          }
+        }
+        px = nx; py = ny;
+      }
+    }
+    /* spine */
+    var r0 = 0.055, N = 8, x = r0, y = 0, ang = 0, step = (1 - r0) / N;
+    var pts = [{x:x, y:y, a:0}];
+    for(var i = 0; i < N; i++){
+      ang += J(0.028);
+      var nx = x + Math.cos(ang) * step, ny = y + Math.sin(ang) * step;
+      add(x, y, nx, ny, 0);
+      x = nx; y = ny;
+      pts.push({x:x, y:y, a:ang});
+    }
+    nodes.push({x:pts[0].x, y:pts[0].y});
+    /* side branches at each spine vertex */
+    for(var j = 1; j <= N; j++){
+      var p = pts[j];
+      var f = (r0 + step * j);
+      var Lb = (1 - f) * 0.62 * (0.82 + 0.3 * rnd());
+      if(Lb < 0.055) continue;
+      grow(p.x, p.y, p.a - Math.PI / 3 + J(0.07), Lb, 1, 3);
+      grow(p.x, p.y, p.a + Math.PI / 3 + J(0.07), Lb, 1, 3);
+      if(j < N - 1) nodes.push({x:p.x, y:p.y});
+    }
+    out.sort(function(a, b){ return a.rmax - b.rmax; });
+    return {segs:out, nodes:nodes};
+  }
+
+  var W_D = [0.0150, 0.0088, 0.0062, 0.0044];
+  var A_D = [0.90, 0.74, 0.64, 0.56];
+
+  function renderCrystal(p){
+    if(p === drawnProgress) return;
+    drawnProgress = p;
+    var pad = 4;
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.clearRect(0, 0, off.width, off.height);
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var c = css / 2, u = css * K;
+    octx.translate(c, c);
+    octx.scale(u, u);
+    octx.lineCap = 'round';
+    octx.lineJoin = 'round';
+    var dark = root.dataset.theme === 'dark';
+
+    octx.save();
+    var rad = Math.max(0.03, p * 1.12);
+    octx.beginPath(); octx.arc(0, 0, rad, 0, Math.PI * 2); octx.clip();
+
+    if(dark){ octx.shadowColor = rgba(colors.ink, 0.5); octx.shadowBlur = 7 * dpr; }
+
+    for(var k = 0; k < 6; k++){
+      octx.save();
+      octx.rotate(k * Math.PI / 3);
+      /* group strokes by depth to limit state changes */
+      for(var d = 0; d <= 3; d++){
+        octx.beginPath();
+        var lw = W_D[d];
+        if(dark) lw *= 1.08;
+        octx.lineWidth = lw;
+        octx.strokeStyle = rgba(colors.ink, A_D[d] * (dark ? 1.0 : 0.94));
+        for(var i = 0; i < segs.length; i++){
+          var s = segs[i];
+          if(s.d !== d) continue;
+          if(s.rmax > rad + 0.05) continue;
+          octx.moveTo(s.ax, s.ay);
+          octx.lineTo(s.bx, s.by);
+        }
+        octx.stroke();
+      }
+      /* jewels at spine joints */
+      octx.fillStyle = rgba(colors.ink, dark ? 0.85 : 0.8);
+      for(var n = 0; n < nodes.length; n++){
+        var nd = nodes[n];
+        if(Math.hypot(nd.x, nd.y) > rad) continue;
+        octx.beginPath(); octx.arc(nd.x, nd.y, 0.0125, 0, Math.PI * 2); octx.fill();
+      }
+      octx.restore();
+    }
+    octx.restore();
+  }
+
+  function resize(){
+    var rect = canvas.getBoundingClientRect();
+    css = Math.max(120, Math.round(rect.width));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(css * dpr);
+    canvas.height = Math.round(css * dpr);
+    off.width = canvas.width;
+    off.height = canvas.height;
+    drawnProgress = -1;
+    renderCrystal(progress);
+  }
+
+  function drawScene(t){
+    var c = css / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, css, css);
+    var dark = root.dataset.theme === 'dark';
+    var ink = colors.ink;
+
+    /* soft halo */
+    var halo = ctx.createRadialGradient(c, c, 0, c, c, css * 0.5);
+    halo.addColorStop(0, dark ? 'rgba(150,190,240,0.10)' : rgba(colors.ink, 0.05));
+    halo.addColorStop(1, dark ? 'rgba(150,190,240,0)' : rgba(colors.ink, 0));
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, css, css);
+
+    ctx.save();
+    ctx.translate(c, c);
+
+    /* astrolabe rings */
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = rgba(ink, dark ? 0.20 : 0.16);
+    ctx.beginPath(); ctx.arc(0, 0, css * 0.452, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = rgba(ink, dark ? 0.08 : 0.07);
+    ctx.beginPath(); ctx.arc(0, 0, css * 0.408, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = rgba(ink, dark ? 0.14 : 0.12);
+    ctx.beginPath(); ctx.arc(0, 0, css * 0.215, 0, Math.PI * 2); ctx.stroke();
+
+    /* tick marks every 6°, long every 30° */
+    for(var i = 0; i < 60; i++){
+      var a = i * Math.PI / 30;
+      var major = i % 5 === 0;
+      var r1 = css * (major ? 0.414 : 0.430), r2 = css * 0.448;
+      ctx.strokeStyle = rgba(ink, major ? (dark ? 0.42 : 0.36) : (dark ? 0.20 : 0.17));
+      ctx.lineWidth = major ? 1.2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+      ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+      ctx.stroke();
+    }
+
+    /* rotating dashed ring */
+    ctx.save();
+    ctx.rotate(reduce.matches ? 0 : t * 0.06);
+    ctx.strokeStyle = rgba(colors.accent, dark ? 0.55 : 0.45);
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([1.5, 9]);
+    ctx.beginPath(); ctx.arc(0, 0, css * 0.472, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    /* crystal */
+    ctx.save();
+    ctx.rotate(rot + parallax);
+    ctx.drawImage(off, -c, -c, css, css);
+    ctx.restore();
+
+    /* center mark */
+    ctx.beginPath(); ctx.arc(0, 0, 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = rgba(colors.accent, 0.95); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+    ctx.strokeStyle = rgba(colors.accent, 0.4); ctx.lineWidth = 1; ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function regrow(newSeed){
+    if(newSeed) seed = newSeed;
+    var b = build(seed);
+    segs = b.segs; nodes = b.nodes;
+    progress = reduce.matches ? 1 : 0;
+    drawnProgress = -1;
+    rot = Math.random() * Math.PI * 2;
+  }
+
+  function frame(t){
+    if(!lastT) lastT = t;
+    var dt = Math.min(0.05, (t - lastT) / 1000);
+    lastT = t;
+    if(reduce.matches){
+      progress = 1;
+    } else if(progress < 1){
+      progress = Math.min(1, progress + dt / 3.6);
+      renderCrystal(progress);
+    } else {
+      rot += dt * 0.035;
+      parallax += (targetParallax - parallax) * Math.min(1, dt * 4);
+    }
+    drawScene(t / 1000);
+    window.requestAnimationFrame(frame);
+  }
+
+  window.__frostRecolor = function(){
+    readColors();
+    drawnProgress = -1;
+    renderCrystal(progress);
+  };
+
+  canvas.addEventListener('click', function(){ regrow((Math.random() * 1e9) | 0); });
+  canvas.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); regrow((Math.random() * 1e9) | 0); }
+  });
+  var regrowBtn = document.getElementById('regrow');
+  if(regrowBtn) regrowBtn.addEventListener('click', function(){ regrow((Math.random() * 1e9) | 0); });
+
+  var hero = canvas.closest('.hero');
+  if(hero && !reduce.matches){
+    hero.addEventListener('mousemove', function(e){
+      var r = hero.getBoundingClientRect();
+      targetParallax = ((e.clientX - r.left) / r.width - 0.5) * 0.22;
+    });
+    hero.addEventListener('mouseleave', function(){ targetParallax = 0; });
+  }
+
+  readColors();
+  resize();
+  regrow(seed);
+  progress = reduce.matches ? 1 : 0;
+  renderCrystal(reduce.matches ? 1 : 0);
+
+  if('ResizeObserver' in window){
+    var lastW = 0;
+    new ResizeObserver(function(){
+      var w = Math.round(canvas.getBoundingClientRect().width);
+      if(w && w !== lastW){ lastW = w; resize(); }
+    }).observe(canvas);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+
+  window.requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
